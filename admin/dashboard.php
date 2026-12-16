@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['id_pengguna'])) {
+if (!isset($_SESSION['id_pengguna'])) { //ubah ke login, tapi belum berfungsi
     header('location: login.php');
     exit;
 }
@@ -70,7 +70,7 @@ function aktif($nama, $modul)
 
         <!-- Sidebar -->
         <div id="sidebar-wrapper">
-            <div class="sidebar-heading">photobooth<span>-io</span></div>
+            <div class="sidebar-heading">My<span>Admin</span></div>
             <nav class="sidebar-menu">
                 <a href="dashboard.php" class="menu-item <?= aktif('', $modul); ?>">
                     <i class="fas fa-tachometer-alt"></i> Dashboard

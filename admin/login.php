@@ -47,7 +47,7 @@ unset($_SESSION['login_error']);
                     </div>
 
                     <div class="logo">
-                        photobooth<span>-io</span>
+                        My<span>Admin</span>
                     </div>
 
                     <h1 class="login-title">
