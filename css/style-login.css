@@ -1,0 +1,218 @@
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: #fcebf2;
+    min-height: 100vh;
+    color: #3b2a33;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-card {
+    background-color: rgb(255, 248, 251);
+    border: 1px solid #f6e4ec;
+    border-radius: 20px;
+    padding: 40px 36px 32px;
+    box-shadow: 0 0 30px -12px rgba(0, 0, 0, 0.33);
+}
+
+/* Login Header */
+
+.login-icon {
+    width: 72px;
+    height: 72px;
+    background-color: #fde0e9;
+    color: rgb(127, 37, 76);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-size: 28px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #3b2a33;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: rgb(127, 37, 76);
+}
+
+.login-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #3b2a33;
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+.login-description {
+    font-size: 13px;
+    color: #725766;
+    margin-bottom: 24px;
+}
+
+/* Form Login */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3b2a33;
+}
+
+.form-control {
+    height: 48px;
+    border-color: #e6cdd8;
+    font-size: 14px;
+    color: #3b2a33;
+}
+
+.form-control::placeholder {
+    color: #b79aa8;
+}
+
+.form-control:focus {
+    border-color: rgb(127, 37, 76);
+    box-shadow: 0 0 0 3px rgba(127, 37, 76, 0.15);
+    color: #3b2a33;
+}
+
+/* hilangkan warna biru saat autofill browser */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    -webkit-text-fill-color: #3b2a33;
+}
+
+.input-group-text {
+    background-color: #fdf3f7;
+    border-color: #e6cdd8;
+    color: #a0788a;
+    width: 48px;
+    justify-content: center;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: rgb(127, 37, 76);
+}
+
+.input-group>.input-group-prepend>.input-group-text {
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group>.form-control {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Tombol mata password (jika dipakai) */
+
+.input-group .toggle-pass {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 46px;
+    border: none;
+    background: transparent;
+    color: #a0788a;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.input-group .toggle-pass:hover {
+    color: rgb(127, 37, 76);
+}
+
+.input-group .toggle-pass:focus {
+    outline: none;
+}
+
+/* Tombol Login */
+
+.btn-login {
+    background-color: rgb(127, 37, 76);
+    color: #ffffff;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #a32a5a;
+    color: #ffffff;
+}
+
+.btn-login:focus {
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(127, 37, 76, 0.2);
+}
+
+.btn-reset {
+    background-color: transparent;
+    color: #725766;
+    font-size: 13px;
+    border: none;
+}
+
+.btn-reset:hover {
+    color: rgb(127, 37, 76);
+}
+
+.btn-reset:focus {
+    box-shadow: none;
+}
+
+/* Footer */
+
+.back-home {
+    text-align: center;
+    border-top: 1px solid #f0dbe4;
+    padding-top: 20px;
+    margin-top: 22px;
+}
+
+.back-home a {
+    color: rgb(127, 37, 76);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-home a:hover {
+    color: #a32a5a;
+    text-decoration: underline;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 20px;
+    color: #725766;
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 32px 22px 26px;
+    }
+}
