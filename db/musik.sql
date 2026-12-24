@@ -25,3 +25,13 @@ ALTER TABLE `musik`
 ALTER TABLE `musik`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 COMMIT;
+
+ALTER TABLE `musik`
+    ADD COLUMN `negara` varchar(50) NOT NULL DEFAULT 'Indonesia' AFTER `genre`,
+    ADD COLUMN `cover` varchar(255) DEFAULT NULL AFTER `negara`,
+    ADD COLUMN `foto_artis` varchar(255) DEFAULT NULL AFTER `cover`,
+    ADD COLUMN `audio` varchar(255) DEFAULT NULL AFTER `foto_artis`;
+
+UPDATE `musik` SET `negara` = 'United States' WHERE `id` IN (1, 4, 5);
+UPDATE `musik` SET `negara` = 'South Korea'   WHERE `id` = 2;
+UPDATE `musik` SET `negara` = 'United Kingdom' WHERE `id` = 3;

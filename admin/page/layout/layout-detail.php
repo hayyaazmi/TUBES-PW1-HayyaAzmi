@@ -6,16 +6,16 @@
 ?>
 <style>
     .layout-detail-wrap {
-        max-width: 860px;
-        margin: 24px auto;
-        font-family: 'Poppins', sans-serif;
+    max-width: 860px;
+    margin: 24px auto;
+    font-family: 'Poppins', sans-serif;
     }
 
     .layout-detail-card {
         background: #ffffff;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 18px;
-        box-shadow: 0 10px 28px rgba(138, 36, 76, 0.06);
+        box-shadow: 0 10px 28px rgba(36, 76, 107, 0.08);
         overflow: hidden;
     }
 
@@ -26,15 +26,15 @@
         align-items: center;
         gap: 12px;
         padding: 20px 24px;
-        background: linear-gradient(135deg, #fff5f8 0%, #fce8ef 100%);
-        border-bottom: 1px solid #f5dbe4;
+        background: linear-gradient(135deg, #f5faff 0%, #e5f1fb 100%);
+        border-bottom: 1px solid #c9dff4;
     }
 
     .layout-detail-title {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
-        color: #5c1d36;
+        color: #203c54;
     }
 
     .layout-table {
@@ -44,7 +44,7 @@
     }
 
     .layout-table tr {
-        border-bottom: 1px solid #f8e8ee;
+        border-bottom: 1px solid #e4eff8;
     }
 
     .layout-table tr:last-child {
@@ -52,7 +52,7 @@
     }
 
     .layout-table tr:hover {
-        background-color: #fff8fa;
+        background-color: #f5faff;
     }
 
     .layout-table td {
@@ -66,13 +66,13 @@
         width: 220px;
         white-space: nowrap;
         font-weight: 600;
-        color: #7c2d4c;
+        color: #244c6b;
     }
 
     .layout-label i {
         width: 18px;
         margin-right: 8px;
-        color: #d6457a;
+        color: #3b74a1;
         text-align: center;
     }
 
@@ -87,8 +87,8 @@
     }
 
     .layout-status.is-off {
-        background: #fde8ef;
-        color: #b83263;
+        background: #d8e9f8;
+        color: #244c6b;
     }
 </style>
 

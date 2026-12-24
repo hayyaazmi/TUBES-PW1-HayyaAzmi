@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['id_pengguna'])) { //ubah ke login, tapi belum berfungsi
+if (!isset($_SESSION['login'])) {
     header('location: login.php');
     exit;
 }
@@ -28,6 +28,7 @@ $labelModul = [
     ''               => ['Dashboard', 'fa-tachometer-alt'],
     'about'          => ['About', 'fa-address-card'],
     'music'          => ['Music', 'fa-music'],
+    'photobooth'     => ['Photobooth', 'fa-camera-retro'],
     'ad-free'        => ['Ad-Free', 'fa-ad'],
     'privacy-policy' => ['Privacy Policy', 'fa-shield-halved'],
     'spotlight'      => ['Spotlight', 'fa-person-rays'],
@@ -48,21 +49,18 @@ function aktif($nama, $modul)
 <html lang="id">
 
 <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap & Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../css/style-dashboard.css?v=<?= time(); ?>">
 
-    <title>::. Administrator .::</title>
+    <title>Admin — Snap Your Sounds</title>
 </head>
 
 <body>
@@ -75,20 +73,11 @@ function aktif($nama, $modul)
                 <a href="dashboard.php" class="menu-item <?= aktif('', $modul); ?>">
                     <i class="fas fa-tachometer-alt"></i> Dashboard
                 </a>
-                <a href="dashboard.php?modul=about&page=about-daftar" class="menu-item <?= aktif('about', $modul); ?>">
-                    <i class="fas fa-address-card"></i> About
-                </a>
                 <a href="dashboard.php?modul=music&page=music-daftar" class="menu-item <?= aktif('music', $modul); ?>">
                     <i class="fas fa-music"></i> Music
                 </a>
-                <a href="dashboard.php?modul=ad-free&page=adfree-daftar" class="menu-item <?= aktif('ad-free', $modul); ?>">
-                    <i class="fas fa-ad"></i> Ad-Free
-                </a>
-                <a href="dashboard.php?modul=privacy-policy&page=privacypolicy-daftar" class="menu-item <?= aktif('privacy-policy', $modul); ?>">
-                    <i class="fas fa-shield-halved"></i> Privacy Policy
-                </a>
-                <a href="dashboard.php?modul=spotlight&page=spotlight-daftar" class="menu-item <?= aktif('spotlight', $modul); ?>">
-                    <i class="fas fa-person-rays"></i> Spotlight
+                <a href="dashboard.php?modul=photobooth&page=photobooth-daftar" class="menu-item <?= aktif('photobooth', $modul); ?>">
+                    <i class="fa-solid fa-camera-retro"></i> Photobooth
                 </a>
                 <a href="dashboard.php?modul=contact&page=contact-daftar" class="menu-item <?= aktif('contact', $modul); ?>">
                     <i class="fas fa-id-card-alt"></i> Contact
@@ -96,9 +85,11 @@ function aktif($nama, $modul)
                 <a href="dashboard.php?modul=layout&page=layout-daftar" class="menu-item <?= aktif('layout', $modul); ?>">
                     <i class="fas fa-border-all"></i> Layout
                 </a>
+                <a href="dashboard.php?modul=about&page=about-daftar" class="menu-item <?= aktif('about', $modul); ?>">
+                    <i class="fas fa-address-card"></i> About
+                </a>
             </nav>
         </div>
-        <!-- /#sidebar-wrapper -->
 
         <!-- Page Content -->
         <div id="page-content-wrapper">
@@ -128,26 +119,22 @@ function aktif($nama, $modul)
             <main class="content">
                 <h2 class="page-title"><i class="fas <?= $ikon; ?>"></i> <?= htmlspecialchars($judul); ?></h2>
                 <?php if ($halamanHilang !== ''): ?>
-                <div class="alert alert-pink" role="alert">
+                <div class="alert alert-blue" role="alert">
                     <strong>Halaman tidak ditemukan.</strong>
                     File <code><?= htmlspecialchars($halamanHilang); ?></code> belum ada. Pastikan file tersebut ada di folder itu.
                 </div>
                 <?php endif; ?>
                 <?php require($page); ?>
             </main>
-            <!--END container-fluid-->
 
         </div>
-        <!-- /#page-content-wrapper -->
 
     </div>
-    <!-- /#wrapper -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.slim.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/js/bootstrap.min.js"></script>
 
-    <!-- Menu Toggle Script -->
     <script>
     $("#menu-toggle").click(function(e) {
         e.preventDefault();
@@ -155,7 +142,7 @@ function aktif($nama, $modul)
     });
 
     $(function() {
-        $('[data-toggle="tooltip"]').tooltip()
+        $('[data-toggle="tooltip"]').tooltip();
     });
     </script>
 

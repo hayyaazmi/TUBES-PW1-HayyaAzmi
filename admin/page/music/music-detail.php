@@ -6,16 +6,16 @@
 ?>
 <style>
     .music-detail-wrap {
-        max-width: 860px;
-        margin: 24px auto;
-        font-family: 'Poppins', sans-serif;
+    max-width: 860px;
+    margin: 24px auto;
+    font-family: 'Poppins', sans-serif;
     }
 
     .music-detail-card {
         background: #ffffff;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 18px;
-        box-shadow: 0 10px 28px rgba(138, 36, 76, 0.06);
+        box-shadow: 0 10px 28px rgba(36, 76, 107, 0.08);
         overflow: hidden;
     }
 
@@ -26,15 +26,15 @@
         align-items: center;
         gap: 12px;
         padding: 20px 24px;
-        background: linear-gradient(135deg, #fff5f8 0%, #fce8ef 100%);
-        border-bottom: 1px solid #f5dbe4;
+        background: linear-gradient(135deg, #f5faff 0%, #e5f1fb 100%);
+        border-bottom: 1px solid #c9dff4;
     }
 
     .music-detail-title {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
-        color: #5c1d36;
+        color: #203c54;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -59,23 +59,23 @@
 
     .music-btn-back {
         background: #ffffff;
-        color: #6d2c46;
-        border: 1px solid #ecc7d5;
+        color: #244c6b;
+        border: 1px solid #c9dff4;
     }
 
     .music-btn-back:hover {
-        background: #fff0f5;
-        color: #4a152a;
+        background: #eef6fd;
+        color: #19374f;
     }
 
     .music-btn-edit {
-        background: #d6457a;
+        background: #244c6b;
         color: #ffffff;
-        border: 1px solid #d6457a;
+        border: 1px solid #244c6b;
     }
 
     .music-btn-edit:hover {
-        background: #be3568;
+        background: #19374f;
         color: #ffffff;
     }
 
@@ -86,7 +86,7 @@
     }
 
     .music-table tr {
-        border-bottom: 1px solid #f8e8ee;
+        border-bottom: 1px solid #e4eff8;
         transition: background-color 0.18s ease;
     }
 
@@ -95,7 +95,7 @@
     }
 
     .music-table tr:hover {
-        background-color: #fff8fa;
+        background-color: #f5faff;
     }
 
     .music-table td {
@@ -109,18 +109,18 @@
         width: 220px;
         white-space: nowrap;
         font-weight: 600;
-        color: #7c2d4c;
+        color: #244c6b;
     }
 
     .music-label i {
         width: 18px;
         margin-right: 8px;
-        color: #d6457a;
+        color: #3b74a1;
         text-align: center;
     }
 
     .music-value {
-        color: #2f2a2d;
+        color: #203c54;
     }
 
     .music-status {
@@ -134,8 +134,8 @@
     }
 
     .music-status.is-off {
-        background: #fde8ef;
-        color: #b83263;
+        background: #d8e9f8;
+        color: #244c6b;
     }
 
     @media (max-width: 640px) {

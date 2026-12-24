@@ -1,10 +1,18 @@
+<?php
+$currentPage = basename($_SERVER['PHP_SELF']);
+function navActive(string $file): string {
+    global $currentPage;
+    return $currentPage === $file ? ' class="is-active" aria-current="page"' : '';
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tubes</title>
-    <link rel="stylesheet" href="css/style-index.css?v=2">
+    <link rel="stylesheet" href="css/style-index.css?v=4">
 
     <!-- poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,13 +27,16 @@
             <div class="logo">Snap Your Sounds</div>
             <nav>
                 <ul>
-                    <li><a href="index.php">home</a></li>
-                    <li><a href="/halaman/adfree.php">Ad-Free</a></li>
-                    <li><a href="/halaman/about.php">about</a></li>
-                    <li><a href="/halaman/privpolicy.php">privacy policy</a></li>
-                    <li><a href="/halaman/spotlight.php">spotlight</a></li>
-                    <li><a href="/halaman/contact.php">contact</a></li>
-                    <li><a href="/halaman/layout.php">choose layout</a></li>
+                    <nav>
+                      <ul>
+                          <li><a href="index.php"<?= navActive('index.php') ?>>home</a></li>
+                          <li><a href="halaman/music.php"<?= navActive('music.php') ?>>music</a></li>
+                          <li><a href="halaman/photobooth.php"<?= navActive('photobooth.php') ?>>photobooth</a></li>
+                          <li><a href="halaman/frame.php"<?= navActive('frame.php') ?>>layout</a></li>
+                          <li><a href="halaman/contact.php"<?= navActive('contact.php') ?>>contact</a></li>
+                          <li><a href="halaman/about.php"<?= navActive('about.php') ?>>about</a></li>
+                      </ul>
+                  </nav>
                 </ul>
             </nav>
             <div class="nav-icon">
@@ -39,34 +50,31 @@
     <!-- hero section -->
     <div class="content">
         <!-- area dekade/pemilihan tahun -->
-        <input type="radio" name="dekade" id="th1900" class="tahun">
-        <input type="radio" name="dekade" id="th1910" class="tahun">
-        <input type="radio" name="dekade" id="th1920" class="tahun">
-        <input type="radio" name="dekade" id="th1930" class="tahun">
-        <input type="radio" name="dekade" id="th1940" class="tahun">
-        <input type="radio" name="dekade" id="th1950" class="tahun">
-        <input type="radio" name="dekade" id="th1960" class="tahun">
-        <input type="radio" name="dekade" id="th1970" class="tahun">
-        <input type="radio" name="dekade" id="th1980" class="tahun">
-        <input type="radio" name="dekade" id="th1990" class="tahun">
-        <input type="radio" name="dekade" id="th2000" class="tahun">
-        <input type="radio" name="dekade" id="th2010" class="tahun" checked>
-        <input type="radio" name="dekade" id="thnow" class="tahun"> 
+        <input type="radio" name="world" id="crEng" class="negara">
+        <input type="radio" name="world" id="crUsa" class="negara">
+        <input type="radio" name="world" id="crJpn" class="negara">
+        <input type="radio" name="world" id="crKor" class="negara">
+        <input type="radio" name="world" id="crChn" class="negara">
+        <input type="radio" name="world" id="crPhl" class="negara">
+        <input type="radio" name="world" id="crIdn" class="negara">
+        <input type="radio" name="world" id="crInd" class="negara">
+        <input type="radio" name="world" id="crIta" class="negara">
+        <input type="radio" name="world" id="crRus" class="negara">
 
         <!-- area gambar bola dunia -->
         <section class="isi">
-                <!-- tombol kanan dan explore -->
+            <!-- tombol kanan dan explore -->
             <div class="bagian-kanan">
-                <button type="button" class="btn-kanan" id="btnResetGlobe" aria-label="layers">📚</button>
-                <a href="#" class="explore"><span>Explore</span><strong>Premium</strong></a>
+                <button type="button" class="btn-kanan" id="btnResetGlobe" aria-label="layers">&#128218;</button>
+                <a href="#" class="explore" id="btnExplorePremium"><span>Explore</span><strong>Premium</strong></a>
             </div>
 
-                <!-- bumi 3D -->
+            <!-- bumi 3D -->
             <div class="bumi">
-                <div id="globe-container" style="width: 100%; height: 380px; border-radius: 20px; overflow: hidden;"></div>
+                <div id="globe-container"></div>
             </div>
 
-                <!-- zoom -->
+            <!-- zoom -->
             <div class="zoom">
                 <button type="button" id="btnZoomIn" aria-label="perbesar">+</button>
                 <button type="button" id="btnZoomOut" aria-label="perkecil">&minus;</button>
@@ -75,19 +83,16 @@
             <!-- area tab dekade/pemilihan tahun -->
             <div class="bar-dekade">
                 <div class="tabs">
-                    <label for="th1900" class="tab"><span class="knob"></span><span class="label-text">1900</span></label>
-                    <label for="th1910" class="tab"><span class="knob"></span><span class="label-text">1910</span></label>
-                    <label for="th1920" class="tab"><span class="knob"></span><span class="label-text">1920</span></label>
-                    <label for="th1930" class="tab"><span class="knob"></span><span class="label-text">1930</span></label>
-                    <label for="th1940" class="tab"><span class="knob"></span><span class="label-text">1940</span></label>
-                    <label for="th1950" class="tab"><span class="knob"></span><span class="label-text">1950</span></label>
-                    <label for="th1960" class="tab"><span class="knob"></span><span class="label-text">1960</span></label>
-                    <label for="th1970" class="tab"><span class="knob"></span><span class="label-text">1970</span></label>
-                    <label for="th1980" class="tab"><span class="knob"></span><span class="label-text">1980</span></label>
-                    <label for="th1990" class="tab"><span class="knob"></span><span class="label-text">1990</span></label>
-                    <label for="th2000" class="tab"><span class="knob"></span><span class="label-text">2000</span></label>
-                    <label for="th2010" class="tab"><span class="knob"></span><span class="label-text">2010</span></label>
-                    <label for="thnow" class="tab"><span class="knob"></span><span class="label-text">NOW</span></label>
+                    <label for="crEng" class="tab"><span class="knob"></span><span class="label-text">GBR</span></label>
+                    <label for="crUsa" class="tab"><span class="knob"></span><span class="label-text">USA</span></label>
+                    <label for="crJpn" class="tab"><span class="knob"></span><span class="label-text">JPN</span></label>
+                    <label for="crKor" class="tab"><span class="knob"></span><span class="label-text">KOR</span></label>
+                    <label for="crChn" class="tab"><span class="knob"></span><span class="label-text">CHN</span></label>
+                    <label for="crPhl" class="tab"><span class="knob"></span><span class="label-text">PHL</span></label>
+                    <label for="crIdn" class="tab"><span class="knob"></span><span class="label-text">IDN</span></label>
+                    <label for="crInd" class="tab"><span class="knob"></span><span class="label-text">IND</span></label>
+                    <label for="crIta" class="tab"><span class="knob"></span><span class="label-text">ITA</span></label>
+                    <label for="crRus" class="tab"><span class="knob"></span><span class="label-text">RUS</span></label>
                 </div>
             </div>
 
@@ -95,7 +100,6 @@
             <div class="player">
                 <div class="player-left">
                     <img src="img/cover.png" alt="cover" class="gambar-cover">
-
                 </div>
 
                 <div class="now">
@@ -108,15 +112,15 @@
 
                 <div class="kontrol-grup">
                     <div class="tombol">
-                        <button type="button" class="bulat" aria-label="suka">&#9829; 211</button>
-                        <button type="button" class="bulat" aria-label="bagikan">&#8599;</button>
-                        <button type="button" class="bulat" aria-label="tambah ke daftar putar">&#9776;</button>
+                        <button type="button" class="bulat" aria-label="suka"><i class="fa-solid fa-heart"></i></button>
+                        <button type="button" class="bulat" aria-label="bagikan"><i class="fa-solid fa-share"></i></button>
+                        <button type="button" class="bulat" aria-label="tambah ke daftar putar"><i class="fa-solid fa-bars"></i></button>
                     </div>
 
                     <div class="tombol">
-                        <button type="button" class="bulat biru" aria-label="putar ulang">&#8634;</button>
-                        <button type="button" class="bulat" aria-label="putar">&#9654;</button>
-                        <button type="button" class="bulat" aria-label="lagu berikutnya">&#9197;</button>
+                        <button type="button" class="bulat biru" aria-label="putar ulang"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                        <button type="button" class="bulat" aria-label="putar"><i class="fa-solid fa-play"></i></button>
+                        <button type="button" class="bulat" aria-label="lagu berikutnya"><i class="fa-solid fa-forward-fast"></i></button>
                     </div>
 
                     <div class="volume">
@@ -130,19 +134,106 @@
                         <p class="label">DISCOVERED BY</p>
                         <p class="nama">Subteal</p>
                         <p class="negara" id="infoNegara">France</p>
-                        <p class="kutipan">Graphic design, turntablism & records collections // www.subteal.fr</p>
+                        <p class="kutipan">Graphic design, turntablism &amp; records collections // www.subteal.fr</p>
                     </div>
                 </div>
             </div>
         </section>
     </div>
-    
+
+    <!-- pop up -->
+    <div class="pb-modal-backdrop" id="photoboothModal" role="dialog" aria-modal="true" aria-labelledby="pbModalTitle">
+      <div class="pb-modal-card">
+          <div class="pb-modal-header">
+              <div class="pb-header-title">
+                  <span>Let's Snap This Theme!</span>
+                  <span class="pb-badge" id="pbBadge">PHL</span>
+              </div>
+              <button type="button" class="pb-close" id="pbBtnClose" aria-label="Tutup">&times;</button>
+          </div>
+          <div class="pb-modal-body">
+              <div class="pb-icon-box">
+                  <i class="fa-solid fa-camera-retro"></i>
+              </div>
+              <div class="pb-copy">
+                  <h3 id="pbModalTitle">Tema Photobooth: Philippines</h3>
+                  <p id="pbModalText">Apakah Anda Ingin Mencoba Photobooth Bertema Negara ini?</p>
+              </div>
+          </div>
+          <div class="pb-modal-actions">
+              <button type="button" class="pb-btn pb-btn-no" id="pbBtnNo">Tidak</button>
+              <button type="button" class="pb-btn pb-btn-yes" id="pbBtnYes">
+                  <i class="fa-solid fa-arrow-right"></i> Mau, Coba Sekarang
+              </button>
+          </div>
+      </div>
+    </div>
+
+    <!-- explore premium -->
+    <div id="premiumModal" class="pm-overlay" aria-hidden="true">
+        <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+            <button type="button" class="pm-close" id="pmClose" aria-label="Tutup">&times;</button>
+
+            <div class="pm-head">
+                <span class="pm-badge">PREMIUM</span>
+                <h3 id="pmTitle">Snap Your Sounds Premium</h3>
+                <p>Buka semua frame eksklusif, tanpa watermark, dan filter negara lengkap. Dengarkan musik sepuasnya</p>
+            </div>
+
+            <div class="pm-plans">
+                <label class="pm-plan active">
+                    <input type="radio" name="pm_plan" value="19000" data-name="Bulanan" checked>
+                    <div>
+                        <strong>Bulanan</strong>
+                        <span>Akses semua fitur 30 hari</span>
+                    </div>
+                    <b class="pm-price">Rp19.000</b>
+                </label>
+
+                <label class="pm-plan">
+                    <input type="radio" name="pm_plan" value="149000" data-name="Tahunan">
+                    <div>
+                        <strong>Tahunan</strong>
+                        <span>Hemat 35% + frame edisi khusus</span>
+                    </div>
+                    <b class="pm-price">Rp149.000</b>
+                </label>
+            </div>
+
+            <div class="pm-methods">
+                <p class="pm-label">Metode Pembayaran</p>
+                <div class="pm-method-grid">
+                    <label class="pm-method active">
+                        <input type="radio" name="pm_method" value="QRIS" checked>
+                        QRIS
+                    </label>
+                    <label class="pm-method">
+                        <input type="radio" name="pm_method" value="DANA / OVO">
+                        DANA / OVO
+                    </label>
+                    <label class="pm-method">
+                        <input type="radio" name="pm_method" value="Transfer Bank">
+                        Transfer Bank
+                    </label>
+                </div>
+            </div>
+
+            <div class="pm-summary">
+                <span>Total Bayar</span>
+                <strong id="pmTotal">Rp19.000</strong>
+            </div>
+
+            <button type="button" id="pmPayBtn" class="pm-pay-btn">Bayar Sekarang</button>
+            <p id="pmStatus" class="pm-status"></p>
+        </div>
+    </div>
+
     <!-- footer -->
     <footer class="site-footer">
         <div class="jendela">
             <div class="jdl-jendela">
                 <span class="strip"></span>
-                    <h2>Join Our WigglyPaint Community</h2>
+                <h2>Join Our WigglyPaint Community</h2>
                 <span class="strip"></span>
             </div>
 
@@ -163,33 +254,33 @@
                     <li><a href="#">DualShot Recorder</a></li>
                     <li><a href="#">OCDrama &middot; AI Text Game</a></li>
                 </ul>
-                
+
                 <hr>
 
                 <p>LANGUAGES:</p>
                 <ul class="bhs">
                     <li><a href="#">English</a></li>
-                    <li><a href="#">中文</a></li>
+                    <!-- <li><a href="#">中文</a></li>
                     <li><a href="#">繁體中文</a></li>
                     <li><a href="#">日本語</a></li>
-                    <li><a href="#">한국어</a></li>
+                    <li><a href="#">한국어</a></li> -->
                     <li><a href="#">Bahasa Malaysia</a></li>
                     <li><a href="#">Bahasa Indonesia</a></li>
-                    <li><a href="#">Tiếng Việt</a></li>
+                    <!-- <li><a href="#">Tiếng Việt</a></li>
                     <li><a href="#">Español</a></li>
                     <li><a href="#">ภาษาไทย</a></li>
                     <li><a href="#">Português</a></li>
                     <li><a href="#">Polski</a></li>
                     <li><a href="#">Deutsch</a></li>
                     <li><a href="#">Français</a></li>
-                    <li><a href="#">Русский</a></li>
+                    <li><a href="#">Русский</a></li> -->
                 </ul>
                 <ul class="bhs">
-                    <li><a href="#">Italiano</a></li>
+                    <!-- <li><a href="#">Italiano</a></li>
                     <li><a href="#">Nederlands</a></li>
                     <li><a href="#">Türkçe</a></li>
                     <li><a href="#">عربى</a></li>
-                    <li><a href="#">हिन्दी</a></li>
+                    <li><a href="#">हिन्दी</a></li> -->
                 </ul>
 
                 <hr>
@@ -212,6 +303,15 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+    const PALET_BIRU = {
+      ambient: 0xdbeeff,
+      rim: 0x5fa4d6,
+      glow: 0x7cb8e6,
+      ring: 0x3b74a1,
+      pin: 0x244c6b,
+      pinActive: 0x58a6e0
+    };
+
     const container = document.getElementById('globe-container');
     const infoNegara = document.getElementById('infoNegara');
 
@@ -230,13 +330,13 @@
     controls.minDistance = 2.05;
     controls.maxDistance = 4.6;
 
-    scene.add(new THREE.AmbientLight(0xffe6f0, 1.25));
+    scene.add(new THREE.AmbientLight(PALET_BIRU.ambient, 1.25));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
     keyLight.position.set(4, 3, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xff7eb3, 0.9);
+    const rimLight = new THREE.DirectionalLight(PALET_BIRU.rim, 0.9);
     rimLight.position.set(-4, -2, -3);
     scene.add(rimLight);
 
@@ -272,7 +372,7 @@
     const glowMesh = new THREE.Mesh(
       new THREE.SphereGeometry(radius + 0.08, 48, 48),
       new THREE.MeshBasicMaterial({
-        color: 0xff85b3,
+        color: PALET_BIRU.glow,
         transparent: true,
         opacity: 0.14,
         side: THREE.BackSide
@@ -283,7 +383,7 @@
     const ringMesh = new THREE.Mesh(
       new THREE.RingGeometry(radius + 0.28, radius + 0.295, 100),
       new THREE.MeshBasicMaterial({
-        color: 0xe0578a,
+        color: PALET_BIRU.ring,
         transparent: true,
         opacity: 0.45,
         side: THREE.DoubleSide
@@ -316,7 +416,7 @@
     negaraList.forEach((item) => {
       const pin = new THREE.Mesh(
         new THREE.SphereGeometry(0.036, 20, 20),
-        new THREE.MeshBasicMaterial({ color: 0xc2255c })
+        new THREE.MeshBasicMaterial({ color: PALET_BIRU.pin })
       );
       pin.position.copy(latLonToVector3(item.lat, item.lon, radius + 0.035));
       pin.userData = item;
@@ -383,13 +483,133 @@
         const pulse = 1 + Math.sin(elapsed * 3.5 + idx) * (isSelected ? 0.28 : 0.14);
         const baseScale = isSelected ? 1.45 : 1.0;
         pin.scale.setScalar(baseScale * pulse);
-        pin.material.color.setHex(isSelected ? 0xff2a7a : 0xc2255c);
+        pin.material.color.setHex(isSelected ? PALET_BIRU.pinActive : PALET_BIRU.pin);
       });
 
       controls.update();
       renderer.render(scene, camera);
     }
     animate();
+    </script>
+
+    <script>
+      // pop up photobooth
+      (() => {
+        const PHOTOBOOTH_URL = 'halaman/photobooth.php';
+
+        const negaraMap = {
+          crEng: { nama: 'United Kingdom', kode: 'GBR' },
+          crUsa: { nama: 'United States', kode: 'USA' },
+          crJpn: { nama: 'Japan', kode: 'JPN' },
+          crKor: { nama: 'South Korea', kode: 'KOR' },
+          crChn: { nama: 'China', kode: 'CHN' },
+          crPhl: { nama: 'Philippines', kode: 'PHL' },
+          crIdn: { nama: 'Indonesia', kode: 'IDN' },
+          crInd: { nama: 'India', kode: 'IND' },
+          crIta: { nama: 'Italy', kode: 'ITA' },
+          crRus: { nama: 'Russia', kode: 'RUS' }
+        };
+
+        const modal = document.getElementById('photoboothModal');
+        const badge = document.getElementById('pbBadge');
+        const modalTitle = document.getElementById('pbModalTitle');
+        const modalText = document.getElementById('pbModalText');
+        const btnYes = document.getElementById('pbBtnYes');
+        const btnNo = document.getElementById('pbBtnNo');
+        const btnClose = document.getElementById('pbBtnClose');
+
+        let pendingNegara = null;
+
+        function bukaPopup(item) {
+          pendingNegara = item.nama;
+          badge.textContent = item.kode;
+          modalTitle.textContent = `Tema Photobooth: ${item.nama}`;
+          modalText.textContent = 'Apakah Anda Ingin Mencoba Photobooth dengan Tema Negara Ini?';
+          modal.classList.add('is-open');
+        }
+
+        function tutupPopup() {
+          modal.classList.remove('is-open');
+          pendingNegara = null;
+        }
+
+        document.querySelectorAll('.bar-dekade .tab[for]').forEach((label) => {
+          label.addEventListener('click', (e) => {
+            const targetId = label.getAttribute('for');
+            const item = negaraMap[targetId];
+            if (!item) return;
+            e.preventDefault();
+            bukaPopup(item);
+          });
+        });
+
+        btnNo.addEventListener('click', tutupPopup);
+        btnClose.addEventListener('click', tutupPopup);
+
+        btnYes.addEventListener('click', () => {
+          if (!pendingNegara) return;
+          window.location.href = `${PHOTOBOOTH_URL}?tema=${encodeURIComponent(pendingNegara)}`;
+        });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) tutupPopup();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('is-open')) tutupPopup();
+        });
+      })();
+
+      // explore premium
+      const modal = document.getElementById('premiumModal');
+      const openBtn = document.getElementById('btnExplorePremium');
+      const closeBtn = document.getElementById('pmClose');
+      const totalEl = document.getElementById('pmTotal');
+      const payBtn = document.getElementById('pmPayBtn');
+      const statusEl = document.getElementById('pmStatus');
+
+      const formatRp = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
+
+      openBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        statusEl.textContent = '';
+      });
+
+      function closeModal() {
+          modal.classList.remove('show');
+          modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+      });
+
+      document.querySelectorAll('.pm-plan').forEach((label) => {
+          label.addEventListener('click', () => {
+              document.querySelectorAll('.pm-plan').forEach((el) => el.classList.remove('active'));
+              label.classList.add('active');
+              const input = label.querySelector('input');
+              input.checked = true;
+              totalEl.textContent = formatRp(input.value);
+          });
+      });
+
+      document.querySelectorAll('.pm-method').forEach((label) => {
+          label.addEventListener('click', () => {
+              document.querySelectorAll('.pm-method').forEach((el) => el.classList.remove('active'));
+              label.classList.add('active');
+              label.querySelector('input').checked = true;
+          });
+      });
+
+      payBtn.addEventListener('click', () => {
+          const plan = document.querySelector('input[name="pm_plan"]:checked');
+          const method = document.querySelector('input[name="pm_method"]:checked');
+          statusEl.textContent = `Simulasi berhasil: Paket ${plan.dataset.name} via ${method.value} (${formatRp(plan.value)}).`;
+      });
     </script>
 </body>
 </html>

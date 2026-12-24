@@ -1,39 +1,94 @@
 <?php
     require_once('../model/Musik.php');
-    $musik  = new Musik();
+    $musik = new Musik();
+
+    $negaraList = [
+        'United Kingdom',
+        'United States',
+        'Japan',
+        'South Korea',
+        'Philippines',
+        'India',
+        'Indonesia',
+        'Italy',
+        'Russia',
+    ];
+
+    $negaraFilter = in_array($_GET['negara'] ?? '', $negaraList, true) ? $_GET['negara'] : '';
     $musiks = $musik->getAll();
+
+    if ($negaraFilter !== '') {
+        $musiks = array_values(array_filter($musiks, static function ($row) use ($negaraFilter) {
+            return ($row['negara'] ?? '') === $negaraFilter;
+        }));
+    }
 ?>
+
 <style>
     .music-list-wrap {
-        max-width: 1140px;
-        margin: 24px auto;
-        font-family: 'Poppins', sans-serif;
+    max-width: 1140px;
+    margin: 24px auto;
+    font-family: 'Poppins', sans-serif;
     }
 
     .music-list-card {
         background: #ffffff;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 18px;
-        box-shadow: 0 10px 28px rgba(138, 36, 76, 0.06);
+        box-shadow: 0 10px 28px rgba(36, 76, 107, 0.08);
         overflow: hidden;
     }
 
     .music-list-header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #f5faff 0%, #e5f1fb 100%);
+    border-bottom: 1px solid #c9dff4;
+    }
+
+    .music-filter-form {
+        display: inline-flex;
         align-items: center;
-        gap: 16px;
-        padding: 20px 24px;
-        background: linear-gradient(135deg, #fff5f8 0%, #fce8ef 100%);
-        border-bottom: 1px solid #f5dbe4;
+        gap: 8px;
+        margin: 0;
+    }
+
+    .music-filter-label {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #244c6b;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .music-filter-select {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #c9dff4;
+        background: #ffffff;
+        color: #203c54;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .music-filter-select:focus {
+        outline: none;
+        border-color: #3b74a1;
+        box-shadow: 0 0 0 3px rgba(59, 116, 161, 0.14);
     }
 
     .music-list-title {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
-        color: #5c1d36;
+        color: #203c54;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -45,7 +100,7 @@
         gap: 7px;
         padding: 9px 16px;
         border-radius: 11px;
-        background: #d6457a;
+        background: #244c6b;
         color: #ffffff;
         font-size: 0.86rem;
         font-weight: 500;
@@ -54,7 +109,7 @@
     }
 
     .music-btn-add:hover {
-        background: #be3568;
+        background: #19374f;
         color: #ffffff;
     }
 
@@ -64,9 +119,9 @@
 
     .music-alert {
         border-radius: 12px;
-        border: 1px solid #f2cad9;
-        background: #fff3f7;
-        color: #6b213e;
+        border: 1px solid #c9dff4;
+        background: #eef6fd;
+        color: #203c54;
         font-size: 0.9rem;
         margin-bottom: 18px;
     }
@@ -75,21 +130,21 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 14px;
         overflow: hidden;
     }
 
     .music-data-table thead th {
-        background: #fff7fa;
-        color: #7c2d4c;
+        background: #f2f8fd;
+        color: #244c6b;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         padding: 13px 14px;
-        border-bottom: 1px solid #f2d3df;
-        border-right: 1px solid #f8e6ed;
+        border-bottom: 1px solid #c9dff4;
+        border-right: 1px solid #dcebf7;
         vertical-align: middle;
     }
 
@@ -101,9 +156,9 @@
         padding: 13px 14px;
         font-size: 0.89rem;
         line-height: 1.6;
-        color: #2f2a2d;
-        border-bottom: 1px solid #f8e8ee;
-        border-right: 1px solid #faf0f4;
+        color: #203c54;
+        border-bottom: 1px solid #e4eff8;
+        border-right: 1px solid #edf4fa;
         vertical-align: top;
     }
 
@@ -116,13 +171,13 @@
     }
 
     .music-data-table tbody tr:hover td {
-        background: #fff9fb;
+        background: #f5faff;
     }
 
     .music-desc-full {
         min-width: 260px;
         line-height: 1.6;
-        color: #2f2a2d;
+        color: #4f6d88;
     }
 
     .music-badge {
@@ -136,8 +191,8 @@
     }
 
     .music-badge.is-off {
-        background: #fde8ef;
-        color: #b83263;
+        background: #d8e9f8;
+        color: #244c6b;
     }
 
     .music-action-group {
@@ -154,18 +209,18 @@
         width: 32px;
         height: 32px;
         border-radius: 9px;
-        border: 1px solid #f1cedc;
+        border: 1px solid #c9dff4;
         background: #ffffff;
-        color: #6d2c46;
+        color: #244c6b;
         font-size: 0.82rem;
         text-decoration: none;
         transition: all 0.18s ease;
     }
 
     .music-action-btn:hover {
-        background: #fff0f5;
-        color: #c93b6f;
-        border-color: #e5adc3;
+        background: #eef6fd;
+        color: #19374f;
+        border-color: #9ec4e3;
     }
 
     .music-action-btn.is-delete:hover {
@@ -182,6 +237,22 @@
                 title="tambah musik baru" data-toggle="tooltip" data-placement="top">
                 <i class="fa fa-plus-circle"></i> Tambah Musik
             </a>
+
+            <form method="get" action="dashboard.php" class="music-filter-form">
+                <input type="hidden" name="modul" value="music">
+                <input type="hidden" name="page" value="music-daftar">
+                <label for="filterNegara" class="music-filter-label">
+                    <i class="fa fa-globe"></i> Negara
+                </label>
+                <select name="negara" id="filterNegara" class="music-filter-select" onchange="this.form.submit()">
+                    <option value="">Semua Negara</option>
+                    <?php foreach ($negaraList as $ngr): ?>
+                        <option value="<?= htmlspecialchars($ngr); ?>" <?= ($negaraFilter === $ngr) ? 'selected' : ''; ?>>
+                            <?= htmlspecialchars($ngr); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
         </div>
 
         <div class="music-list-body">

@@ -143,7 +143,7 @@ unset($_SESSION['login_error']);
 
             <!-- Copyright -->
             <div class="copyright">
-                &copy; <?= date('Y'); ?> photobooth-io.
+                &copy; <?= date('Y'); ?> SnapYourSounds
                 All Rights Reserved.
             </div>
 

@@ -34,16 +34,16 @@
 ?>
 <style>
     .form-page-wrap {
-        max-width: 860px;
-        margin: 24px auto;
-        font-family: 'Poppins', sans-serif;
+    max-width: 860px;
+    margin: 24px auto;
+    font-family: 'Poppins', sans-serif;
     }
 
     .form-page-card {
         background: #ffffff;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 18px;
-        box-shadow: 0 10px 28px rgba(138, 36, 76, 0.06);
+        box-shadow: 0 10px 28px rgba(36, 76, 107, 0.08);
         overflow: hidden;
     }
 
@@ -54,15 +54,15 @@
         align-items: center;
         gap: 14px;
         padding: 20px 24px;
-        background: linear-gradient(135deg, #fff5f8 0%, #fce8ef 100%);
-        border-bottom: 1px solid #f5dbe4;
+        background: linear-gradient(135deg, #f5faff 0%, #e5f1fb 100%);
+        border-bottom: 1px solid #c9dff4;
     }
 
     .form-page-title {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
-        color: #5c1d36;
+        color: #203c54;
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -81,16 +81,16 @@
         margin-bottom: 7px;
         font-size: 0.88rem;
         font-weight: 600;
-        color: #7c2d4c;
+        color: #244c6b;
     }
 
     .form-control-pink {
         width: 100%;
         padding: 10px 14px;
         font-size: 0.9rem;
-        color: #2f2a2d;
-        background-color: #fffdfd;
-        border: 1px solid #ebd0da;
+        color: #203c54;
+        background-color: #f9fcff;
+        border: 1px solid #c9dff4;
         border-radius: 11px;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -98,8 +98,8 @@
     .form-control-pink:focus {
         outline: none;
         background-color: #ffffff;
-        border-color: #d6457a;
-        box-shadow: 0 0 0 3px rgba(214, 69, 122, 0.12);
+        border-color: #3b74a1;
+        box-shadow: 0 0 0 3px rgba(59, 116, 161, 0.14);
     }
 
     textarea.form-control-pink {
@@ -115,8 +115,8 @@
         padding: 10px 12px;
         margin-bottom: 10px;
         border-radius: 12px;
-        border: 1px solid #f2d3df;
-        background: #fff8fa;
+        border: 1px solid #c9dff4;
+        background: #f2f8fd;
     }
 
     .preview-box-pink img {
@@ -124,7 +124,7 @@
         height: 84px;
         object-fit: cover;
         border-radius: 9px;
-        border: 1px solid #ecc7d5;
+        border: 1px solid #9ec4e3;
     }
 
     .radio-group-pink {
@@ -139,9 +139,9 @@
         gap: 8px;
         padding: 8px 16px;
         border-radius: 999px;
-        border: 1px solid #ebd0da;
-        background: #fff8fa;
-        color: #5c1d36;
+        border: 1px solid #c9dff4;
+        background: #f2f8fd;
+        color: #203c54;
         font-size: 0.86rem;
         font-weight: 500;
         cursor: pointer;
@@ -149,7 +149,7 @@
     }
 
     .radio-pill-pink input[type="radio"] {
-        accent-color: #d6457a;
+        accent-color: #244c6b;
         margin: 0;
     }
 
@@ -158,7 +158,7 @@
         flex-wrap: wrap;
         gap: 10px;
         padding-top: 8px;
-        border-top: 1px solid #f8e8ee;
+        border-top: 1px solid #e4eff8;
         margin-top: 22px;
     }
 
@@ -169,7 +169,7 @@
         padding: 10px 18px;
         border: none;
         border-radius: 11px;
-        background: #d6457a;
+        background: #244c6b;
         color: #ffffff;
         font-size: 0.88rem;
         font-weight: 500;
@@ -178,7 +178,7 @@
     }
 
     .btn-save-pink:hover {
-        background: #be3568;
+        background: #19374f;
     }
 
     .btn-reset-pink {
@@ -186,10 +186,10 @@
         align-items: center;
         gap: 7px;
         padding: 10px 18px;
-        border: 1px solid #e7c2d0;
+        border: 1px solid #c9dff4;
         border-radius: 11px;
-        background: #fff5f8;
-        color: #6d2c46;
+        background: #eef6fd;
+        color: #244c6b;
         font-size: 0.88rem;
         font-weight: 500;
         cursor: pointer;
@@ -197,7 +197,7 @@
     }
 
     .btn-reset-pink:hover {
-        background: #fce7ee;
+        background: #d8e9f8;
     }
 </style>
 

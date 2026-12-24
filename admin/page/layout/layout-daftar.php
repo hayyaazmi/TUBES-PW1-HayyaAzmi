@@ -5,16 +5,16 @@
 ?>
 <style>
     .layout-list-wrap {
-        max-width: 1180px;
-        margin: 24px auto;
-        font-family: 'Poppins', sans-serif;
+    max-width: 1180px;
+    margin: 24px auto;
+    font-family: 'Poppins', sans-serif;
     }
 
     .layout-list-card {
         background: #ffffff;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 18px;
-        box-shadow: 0 10px 28px rgba(138, 36, 76, 0.06);
+        box-shadow: 0 10px 28px rgba(36, 76, 107, 0.08);
         overflow: hidden;
     }
 
@@ -25,8 +25,8 @@
         align-items: center;
         gap: 16px;
         padding: 20px 24px;
-        background: linear-gradient(135deg, #fff5f8 0%, #fce8ef 100%);
-        border-bottom: 1px solid #f5dbe4;
+        background: linear-gradient(135deg, #f5faff 0%, #e5f1fb 100%);
+        border-bottom: 1px solid #c9dff4;
     }
 
     .layout-btn-add {
@@ -35,7 +35,7 @@
         gap: 7px;
         padding: 9px 16px;
         border-radius: 11px;
-        background: #d6457a;
+        background: #244c6b;
         color: #ffffff;
         font-size: 0.86rem;
         font-weight: 500;
@@ -44,7 +44,7 @@
     }
 
     .layout-btn-add:hover {
-        background: #be3568;
+        background: #19374f;
         color: #ffffff;
         text-decoration: none;
     }
@@ -55,9 +55,9 @@
 
     .layout-alert {
         border-radius: 12px;
-        border: 1px solid #f2cad9;
-        background: #fff3f7;
-        color: #6b213e;
+        border: 1px solid #c9dff4;
+        background: #eef6fd;
+        color: #203c54;
         font-size: 0.9rem;
         margin-bottom: 18px;
     }
@@ -66,20 +66,20 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        border: 1px solid #f5dbe4;
+        border: 1px solid #c9dff4;
         border-radius: 14px;
         overflow: hidden;
     }
 
     .layout-data-table thead th {
-        background: #fff7fa;
-        color: #7c2d4c;
+        background: #f2f8fd;
+        color: #244c6b;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
         padding: 13px 12px;
-        border-bottom: 1px solid #f2d3df;
-        border-right: 1px solid #f8e6ed;
+        border-bottom: 1px solid #c9dff4;
+        border-right: 1px solid #dcebf7;
         vertical-align: middle;
     }
 
@@ -91,9 +91,9 @@
         padding: 13px 12px;
         font-size: 0.89rem;
         line-height: 1.6;
-        color: #2f2a2d;
-        border-bottom: 1px solid #f8e8ee;
-        border-right: 1px solid #faf0f4;
+        color: #203c54;
+        border-bottom: 1px solid #e4eff8;
+        border-right: 1px solid #edf4fa;
         vertical-align: top;
     }
 
@@ -106,7 +106,7 @@
     }
 
     .layout-data-table tbody tr:hover td {
-        background: #fff9fb;
+        background: #f5faff;
     }
 
     .layout-thumb {
@@ -114,8 +114,8 @@
         height: 72px;
         object-fit: cover;
         border-radius: 10px;
-        border: 1px solid #f2d3df;
-        background: #fff5f8;
+        border: 1px solid #c9dff4;
+        background: #f2f8fd;
         display: block;
         margin: 0 auto;
     }
@@ -124,9 +124,9 @@
         width: 72px;
         height: 72px;
         border-radius: 10px;
-        border: 1px dashed #e7bfd0;
-        background: #fff8fa;
-        color: #9e6b80;
+        border: 1px dashed #9ec4e3;
+        background: #f5faff;
+        color: #4f6d88;
         font-size: 0.72rem;
         display: flex;
         align-items: center;
@@ -139,7 +139,7 @@
     .layout-desc-full {
         min-width: 220px;
         line-height: 1.6;
-        color: #2f2a2d;
+        color: #4f6d88;
     }
 
     .layout-badge {
@@ -153,8 +153,8 @@
     }
 
     .layout-badge.is-off {
-        background: #fde8ef;
-        color: #b83263;
+        background: #d8e9f8;
+        color: #244c6b;
     }
 
     .layout-action-group {
@@ -171,18 +171,18 @@
         width: 32px;
         height: 32px;
         border-radius: 9px;
-        border: 1px solid #f1cedc;
+        border: 1px solid #c9dff4;
         background: #ffffff;
-        color: #6d2c46;
+        color: #244c6b;
         font-size: 0.82rem;
         text-decoration: none;
         transition: all 0.18s ease;
     }
 
     .layout-action-btn:hover {
-        background: #fff0f5;
-        color: #c93b6f;
-        border-color: #e5adc3;
+        background: #eef6fd;
+        color: #19374f;
+        border-color: #9ec4e3;
         text-decoration: none;
     }
 

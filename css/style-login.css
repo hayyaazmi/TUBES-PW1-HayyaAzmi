@@ -1,8 +1,8 @@
 body {
     font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-    background: #fcebf2;
+    background: #e5f1fb;
     min-height: 100vh;
-    color: #3b2a33;
+    color: #203c54;
 }
 
 .login-wrapper {
@@ -19,11 +19,11 @@ body {
 }
 
 .login-card {
-    background-color: rgb(255, 248, 251);
-    border: 1px solid #f6e4ec;
+    background-color: rgb(249, 252, 255);
+    border: 1px solid #d8e9f8;
     border-radius: 20px;
     padding: 40px 36px 32px;
-    box-shadow: 0 0 30px -12px rgba(0, 0, 0, 0.33);
+    box-shadow: 0 0 30px -12px rgba(36, 76, 107, 0.28);
 }
 
 /* Login Header */
@@ -31,8 +31,8 @@ body {
 .login-icon {
     width: 72px;
     height: 72px;
-    background-color: #fde0e9;
-    color: rgb(127, 37, 76);
+    background-color: #d8e9f8;
+    color: rgb(36, 76, 107);
     border-radius: 20px;
     display: flex;
     justify-content: center;
@@ -44,25 +44,25 @@ body {
 .logo {
     font-size: 28px;
     font-weight: 800;
-    color: #3b2a33;
+    color: #203c54;
     letter-spacing: -0.5px;
 }
 
 .logo span {
-    color: rgb(127, 37, 76);
+    color: rgb(36, 76, 107);
 }
 
 .login-title {
     font-size: 18px;
     font-weight: 700;
-    color: #3b2a33;
+    color: #203c54;
     margin-top: 14px;
     margin-bottom: 4px;
 }
 
 .login-description {
     font-size: 13px;
-    color: #725766;
+    color: #4f6d88;
     margin-bottom: 24px;
 }
 
@@ -75,43 +75,43 @@ body {
 label {
     font-size: 14px;
     font-weight: 600;
-    color: #3b2a33;
+    color: #203c54;
 }
 
 .form-control {
     height: 48px;
-    border-color: #e6cdd8;
+    border-color: #c9dff4;
     font-size: 14px;
-    color: #3b2a33;
+    color: #203c54;
 }
 
 .form-control::placeholder {
-    color: #b79aa8;
+    color: #8da9c2;
 }
 
 .form-control:focus {
-    border-color: rgb(127, 37, 76);
-    box-shadow: 0 0 0 3px rgba(127, 37, 76, 0.15);
-    color: #3b2a33;
+    border-color: rgb(36, 76, 107);
+    box-shadow: 0 0 0 3px rgba(36, 76, 107, 0.15);
+    color: #203c54;
 }
 
 /* hilangkan warna biru saat autofill browser */
 .form-control:-webkit-autofill,
 .form-control:-webkit-autofill:focus {
     -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
-    -webkit-text-fill-color: #3b2a33;
+    -webkit-text-fill-color: #203c54;
 }
 
 .input-group-text {
-    background-color: #fdf3f7;
-    border-color: #e6cdd8;
-    color: #a0788a;
+    background-color: #eef6fd;
+    border-color: #c9dff4;
+    color: #5b7f9c;
     width: 48px;
     justify-content: center;
 }
 
 .input-group:focus-within .input-group-text {
-    border-color: rgb(127, 37, 76);
+    border-color: rgb(36, 76, 107);
 }
 
 .input-group>.input-group-prepend>.input-group-text {
@@ -132,13 +132,13 @@ label {
     width: 46px;
     border: none;
     background: transparent;
-    color: #a0788a;
+    color: #5b7f9c;
     cursor: pointer;
     z-index: 5;
 }
 
 .input-group .toggle-pass:hover {
-    color: rgb(127, 37, 76);
+    color: rgb(36, 76, 107);
 }
 
 .input-group .toggle-pass:focus {
@@ -148,7 +148,7 @@ label {
 /* Tombol Login */
 
 .btn-login {
-    background-color: rgb(127, 37, 76);
+    background-color: rgb(36, 76, 107);
     color: #ffffff;
     height: 48px;
     border: none;
@@ -159,24 +159,24 @@ label {
 }
 
 .btn-login:hover {
-    background-color: #a32a5a;
+    background-color: #19374f;
     color: #ffffff;
 }
 
 .btn-login:focus {
     color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(127, 37, 76, 0.2);
+    box-shadow: 0 0 0 3px rgba(36, 76, 107, 0.22);
 }
 
 .btn-reset {
     background-color: transparent;
-    color: #725766;
+    color: #4f6d88;
     font-size: 13px;
     border: none;
 }
 
 .btn-reset:hover {
-    color: rgb(127, 37, 76);
+    color: rgb(36, 76, 107);
 }
 
 .btn-reset:focus {
@@ -187,27 +187,27 @@ label {
 
 .back-home {
     text-align: center;
-    border-top: 1px solid #f0dbe4;
+    border-top: 1px solid #c9dff4;
     padding-top: 20px;
     margin-top: 22px;
 }
 
 .back-home a {
-    color: rgb(127, 37, 76);
+    color: rgb(36, 76, 107);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
 }
 
 .back-home a:hover {
-    color: #a32a5a;
+    color: #19374f;
     text-decoration: underline;
 }
 
 .copyright {
     text-align: center;
     margin-top: 20px;
-    color: #725766;
+    color: #4f6d88;
     font-size: 12px;
 }
 

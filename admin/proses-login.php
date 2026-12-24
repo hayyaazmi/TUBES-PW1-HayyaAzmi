@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $login = $auth->login($email, $password);
 
     if ($login) {
+        $_SESSION['login'] = true;
         header('location: dashboard.php');
         exit;
     } else {
