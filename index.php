@@ -12,7 +12,7 @@ function navActive(string $file): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tubes</title>
-    <link rel="stylesheet" href="css/style-index.css?v=8">
+    <link rel="stylesheet" href="css/style-index.css?v=9">
 
     <!-- poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,8 +51,8 @@ function navActive(string $file): string {
         <input type="radio" name="world" id="crKor" class="negara">
         <input type="radio" name="world" id="crChn" class="negara">
         <input type="radio" name="world" id="crPhl" class="negara">
-        <input type="radio" name="world" id="crIdn" class="negara">
         <input type="radio" name="world" id="crInd" class="negara">
+        <input type="radio" name="world" id="crIdn" class="negara">
 
         <!-- area gambar bola dunia -->
         <section class="isi">
@@ -87,8 +87,8 @@ function navActive(string $file): string {
                     <label for="crKor" class="tab" data-country-code="KOR"><span class="knob"></span><span class="label-text">KOR</span></label>
                     <label for="crChn" class="tab" data-country-code="CHN"><span class="knob"></span><span class="label-text">CHN</span></label>
                     <label for="crPhl" class="tab" data-country-code="PHL"><span class="knob"></span><span class="label-text">PHL</span></label>
-                    <label for="crIdn" class="tab" data-country-code="IDN"><span class="knob"></span><span class="label-text">IDN</span></label>
                     <label for="crInd" class="tab" data-country-code="IND"><span class="knob"></span><span class="label-text">IND</span></label>
+                    <label for="crIdn" class="tab" data-country-code="IDN"><span class="knob"></span><span class="label-text">IDN</span></label>
                 </div>
                 <button type="button" id="btnResetCountry" class="btn-reset-negara" aria-label="Reset pilihan negara" title="Reset negara">
                     <i class="fa-solid fa-rotate-left"></i> Reset
@@ -113,13 +113,14 @@ function navActive(string $file): string {
                     <div class="tombol">
                         <button type="button" id="btnLikeTrack" class="bulat" aria-label="suka"><i class="fa-solid fa-heart"></i></button>
                         <button type="button" id="btnShareTrack" class="bulat" aria-label="bagikan"><i class="fa-solid fa-share"></i></button>
-                        <button type="button" id="btnQueueTrack" class="bulat" aria-label="tambah ke daftar putar"><i class="fa-solid fa-bars"></i></button>
                     </div>
 
                     <div class="tombol">
-                        <button type="button" id="btnPrevTrack" class="bulat biru" aria-label="putar ulang"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                        <button type="button" id="btnRepeat" class="bulat biru" aria-label="putar ulang"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                        <button type="button" id="btnPrevTrack" class="bulat" aria-label="lagu sebelumnya"><i class="fa-solid fa-backward-fast"></i></button>
                         <button type="button" id="btnPlayPause" class="bulat" aria-label="putar"><i class="fa-solid fa-play"></i></button>
                         <button type="button" id="btnNextTrack" class="bulat" aria-label="lagu berikutnya"><i class="fa-solid fa-forward-fast"></i></button>
+                        <button type="button" id="btnQueueTrack" class="bulat" aria-label="tambah ke daftar putar"><i class="fa-solid fa-bars"></i></button>
                     </div>
 
                     <div class="volume">
@@ -594,6 +595,6 @@ function navActive(string $file): string {
 
     <!-- musik player -->
     <script>window.APP_BASE = '';</script>
-    <script src="js/player-sync.js?v=2"></script>
+    <script src="js/player-sync.js?v=3"></script>
 </body>
 </html>

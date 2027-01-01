@@ -1110,6 +1110,29 @@ body {
     }
 }
 
+/* Tombol sekunder: lebih soft, tidak mencolok */
+#btnRepeat.bulat,
+#btnQueueTrack.bulat {
+    background: rgba(226, 239, 250, 0.72);
+    color: #244c6b;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: none;
+}
+
+#btnRepeat.bulat:hover,
+#btnQueueTrack.bulat:hover {
+    background: rgba(226, 239, 250, 0.92);
+    color: #173a56;
+}
+
+/* Status aktif saat drawer queue terbuka */
+#btnQueueTrack.bulat.is-open,
+#btnQueueTrack.bulat[aria-expanded="true"] {
+    background: rgba(186, 217, 242, 0.95);
+    color: #14324b;
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
 /* == FOOTER BIRU == */
 .site-footer {
     padding: 36px 60px 60px;

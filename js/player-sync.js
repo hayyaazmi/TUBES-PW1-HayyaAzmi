@@ -230,6 +230,33 @@
         }
     }
 
+    function replayCurrentTrack() {
+        const track = playlist[currentIndex];
+        if (!track && !audio.src) return;
+
+        if (track) {
+            renderTrack(track);
+            const expectedSrc = `${BASE}audio/music/${encodeURIComponent(track.audio)}`;
+            if (!audio.src || !decodeURIComponent(audio.src).endsWith(decodeURIComponent(expectedSrc))) {
+                audio.src = expectedSrc;
+            }
+        }
+
+        const restart = () => {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+            updatePlayIcon();
+            saveState();
+        };
+
+        if (audio.readyState >= 1) {
+            restart();
+        } else {
+            audio.addEventListener('loadedmetadata', restart, { once: true });
+            audio.load();
+        }
+    }
+
     async function fetchPlaylist(negaraKode = '', autoPlay = true, shuffle = false) {
         activeCountry = negaraKode;
         syncCountryButtons(activeCountry);
@@ -336,7 +363,7 @@
 
         if (saved && saved.track) {
             playlist = Array.isArray(saved.playlist) && saved.playlist.length ? saved.playlist : [saved.track];
-            currentIndex = saved.currentIndex || 0;
+            currentIndex = Number.isInteger(saved.currentIndex) ? saved.currentIndex : 0;
             activeCountry = saved.activeCountry || '';
             syncCountryButtons(activeCountry);
             renderTrack(playlist[currentIndex] || saved.track);
@@ -369,14 +396,20 @@
             else playTrackAt(currentIndex + 1, 0, true);
         });
 
-        document.getElementById('btnPrevTrack')?.addEventListener('click', () => {
-            if (!playlist.length) return;
-            if (audio.currentTime > 3) {
-                audio.currentTime = 0;
-                audio.play().catch(() => {});
-            } else {
-                playTrackAt(currentIndex - 1, 0, true);
+        document.getElementById('btnRepeat')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            replayCurrentTrack();
+        });
+
+        document.getElementById('btnPrevTrack')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (!playlist.length) {
+                fetchPlaylist(activeCountry, true);
+                return;
             }
+            playTrackAt(currentIndex - 1, 0, true);
         });
 
         document.getElementById('btnResetCountry')?.addEventListener('click', (e) => {
@@ -489,5 +522,5 @@
         });
     });
 
-    window.SysPlayer = { fetchPlaylist, playTrackAt, syncCountryButtons, resetCountry, audio };
+    window.SysPlayer = { fetchPlaylist, playTrackAt, replayCurrentTrack, syncCountryButtons, resetCountry, audio };
 })();

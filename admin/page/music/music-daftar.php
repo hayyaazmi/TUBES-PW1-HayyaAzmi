@@ -7,11 +7,10 @@
         'United States',
         'Japan',
         'South Korea',
+        'China',
         'Philippines',
         'India',
         'Indonesia',
-        'Italy',
-        'Russia',
     ];
 
     $negaraFilter = in_array($_GET['negara'] ?? '', $negaraList, true) ? $_GET['negara'] : '';
