@@ -287,8 +287,7 @@ function navActive(string $file): string {
                         <ul>
                             <li><a href="../index.php"<?= navActive('index.php') ?>>home</a></li>
                             <li><a href="music.php"<?= navActive('music.php') ?>>music</a></li>
-                            <li><a href="photobooth.php"<?= navActive('photobooth.php') ?>>photobooth</a></li>
-                            <li><a href="frame.php"<?= navActive('frame.php') ?>>frame</a></li>
+                            <li><a href="layout.php"<?= navActive('layout.php') ?>>layout</a></li>
                             <li><a href="contact.php"<?= navActive('contact.php') ?>>contact</a></li>
                             <li><a href="about.php"<?= navActive('about.php') ?>>about</a></li>
                         </ul>
@@ -496,5 +495,8 @@ function navActive(string $file): string {
       applyTheme(currentTema);
     })();
     </script>
+
+    <script>window.APP_BASE = '../';</script>
+    <script src="../js/player-sync.js"></script>
 </body>
 </html>

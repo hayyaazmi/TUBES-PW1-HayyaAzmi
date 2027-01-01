@@ -50,6 +50,11 @@ class Musik extends Connection
         return $data;
     }
 
+    public function getAllPosted(): array
+    {
+        return $this->getPublished();
+    }
+
     public function getById($id)
     {
         $id = (int) $id;

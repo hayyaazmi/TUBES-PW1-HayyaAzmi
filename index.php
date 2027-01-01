@@ -12,7 +12,7 @@ function navActive(string $file): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tubes</title>
-    <link rel="stylesheet" href="css/style-index.css?v=4">
+    <link rel="stylesheet" href="css/style-index.css?v=8">
 
     <!-- poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,16 +27,11 @@ function navActive(string $file): string {
             <div class="logo">Snap Your Sounds</div>
             <nav>
                 <ul>
-                    <nav>
-                      <ul>
-                          <li><a href="index.php"<?= navActive('index.php') ?>>home</a></li>
-                          <li><a href="halaman/music.php"<?= navActive('music.php') ?>>music</a></li>
-                          <li><a href="halaman/photobooth.php"<?= navActive('photobooth.php') ?>>photobooth</a></li>
-                          <li><a href="halaman/frame.php"<?= navActive('frame.php') ?>>layout</a></li>
-                          <li><a href="halaman/contact.php"<?= navActive('contact.php') ?>>contact</a></li>
-                          <li><a href="halaman/about.php"<?= navActive('about.php') ?>>about</a></li>
-                      </ul>
-                  </nav>
+                    <li><a href="index.php"<?= navActive('index.php') ?>>home</a></li>
+                    <li><a href="halaman/music.php"<?= navActive('music.php') ?>>music</a></li>
+                    <li><a href="halaman/layout.php"<?= navActive('layout.php') ?>>layout</a></li>
+                    <li><a href="halaman/contact.php"<?= navActive('contact.php') ?>>contact</a></li>
+                    <li><a href="halaman/about.php"<?= navActive('about.php') ?>>about</a></li>
                 </ul>
             </nav>
             <div class="nav-icon">
@@ -58,8 +53,6 @@ function navActive(string $file): string {
         <input type="radio" name="world" id="crPhl" class="negara">
         <input type="radio" name="world" id="crIdn" class="negara">
         <input type="radio" name="world" id="crInd" class="negara">
-        <input type="radio" name="world" id="crIta" class="negara">
-        <input type="radio" name="world" id="crRus" class="negara">
 
         <!-- area gambar bola dunia -->
         <section class="isi">
@@ -74,6 +67,11 @@ function navActive(string $file): string {
                 <div id="globe-container"></div>
             </div>
 
+            <!-- photobooth -->
+            <a href="halaman/photobooth.php" class="btn-photobooth" aria-label="Buka Photobooth" title="Photobooth">
+                <i class="fa-solid fa-camera"></i>
+            </a>
+
             <!-- zoom -->
             <div class="zoom">
                 <button type="button" id="btnZoomIn" aria-label="perbesar">+</button>
@@ -83,58 +81,59 @@ function navActive(string $file): string {
             <!-- area tab dekade/pemilihan tahun -->
             <div class="bar-dekade">
                 <div class="tabs">
-                    <label for="crEng" class="tab"><span class="knob"></span><span class="label-text">GBR</span></label>
-                    <label for="crUsa" class="tab"><span class="knob"></span><span class="label-text">USA</span></label>
-                    <label for="crJpn" class="tab"><span class="knob"></span><span class="label-text">JPN</span></label>
-                    <label for="crKor" class="tab"><span class="knob"></span><span class="label-text">KOR</span></label>
-                    <label for="crChn" class="tab"><span class="knob"></span><span class="label-text">CHN</span></label>
-                    <label for="crPhl" class="tab"><span class="knob"></span><span class="label-text">PHL</span></label>
-                    <label for="crIdn" class="tab"><span class="knob"></span><span class="label-text">IDN</span></label>
-                    <label for="crInd" class="tab"><span class="knob"></span><span class="label-text">IND</span></label>
-                    <label for="crIta" class="tab"><span class="knob"></span><span class="label-text">ITA</span></label>
-                    <label for="crRus" class="tab"><span class="knob"></span><span class="label-text">RUS</span></label>
+                    <label for="crEng" class="tab" data-country-code="GBR"><span class="knob"></span><span class="label-text">GBR</span></label>
+                    <label for="crUsa" class="tab" data-country-code="USA"><span class="knob"></span><span class="label-text">USA</span></label>
+                    <label for="crJpn" class="tab" data-country-code="JPN"><span class="knob"></span><span class="label-text">JPN</span></label>
+                    <label for="crKor" class="tab" data-country-code="KOR"><span class="knob"></span><span class="label-text">KOR</span></label>
+                    <label for="crChn" class="tab" data-country-code="CHN"><span class="knob"></span><span class="label-text">CHN</span></label>
+                    <label for="crPhl" class="tab" data-country-code="PHL"><span class="knob"></span><span class="label-text">PHL</span></label>
+                    <label for="crIdn" class="tab" data-country-code="IDN"><span class="knob"></span><span class="label-text">IDN</span></label>
+                    <label for="crInd" class="tab" data-country-code="IND"><span class="knob"></span><span class="label-text">IND</span></label>
                 </div>
+                <button type="button" id="btnResetCountry" class="btn-reset-negara" aria-label="Reset pilihan negara" title="Reset negara">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
             </div>
 
             <!-- info lagu -->
             <div class="player">
                 <div class="player-left">
-                    <img src="img/cover.png" alt="cover" class="gambar-cover">
+                    <img id="playerCover" src="img/cover.png" alt="cover" class="gambar-cover">
                 </div>
 
                 <div class="now">
                     <div class="now-top">
-                        <p class="lagu">House In The Wood</p>
-                        <p class="artis">Long Arm - Kellion/The Stories Of A Young Boy</p>
+                        <p id="playerTitle" class="lagu">House In The Wood</p>
+                        <p id="playerArtistSub" class="artis">Long Arm - Kellion/The Stories Of A Young Boy</p>
                     </div>
-                    <span class="time">04:43</span>
+                    <span id="playerTime" class="time">04:43</span>
                 </div>
 
                 <div class="kontrol-grup">
                     <div class="tombol">
-                        <button type="button" class="bulat" aria-label="suka"><i class="fa-solid fa-heart"></i></button>
-                        <button type="button" class="bulat" aria-label="bagikan"><i class="fa-solid fa-share"></i></button>
-                        <button type="button" class="bulat" aria-label="tambah ke daftar putar"><i class="fa-solid fa-bars"></i></button>
+                        <button type="button" id="btnLikeTrack" class="bulat" aria-label="suka"><i class="fa-solid fa-heart"></i></button>
+                        <button type="button" id="btnShareTrack" class="bulat" aria-label="bagikan"><i class="fa-solid fa-share"></i></button>
+                        <button type="button" id="btnQueueTrack" class="bulat" aria-label="tambah ke daftar putar"><i class="fa-solid fa-bars"></i></button>
                     </div>
 
                     <div class="tombol">
-                        <button type="button" class="bulat biru" aria-label="putar ulang"><i class="fa-solid fa-arrow-rotate-left"></i></button>
-                        <button type="button" class="bulat" aria-label="putar"><i class="fa-solid fa-play"></i></button>
-                        <button type="button" class="bulat" aria-label="lagu berikutnya"><i class="fa-solid fa-forward-fast"></i></button>
+                        <button type="button" id="btnPrevTrack" class="bulat biru" aria-label="putar ulang"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                        <button type="button" id="btnPlayPause" class="bulat" aria-label="putar"><i class="fa-solid fa-play"></i></button>
+                        <button type="button" id="btnNextTrack" class="bulat" aria-label="lagu berikutnya"><i class="fa-solid fa-forward-fast"></i></button>
                     </div>
 
                     <div class="volume">
-                        <input type="range" class="vol" min="0" max="100" value="60" aria-label="volume">
+                        <input type="range" id="playerVolume" class="vol" min="0" max="100" value="60" aria-label="volume">
                     </div>
                 </div>
 
                 <div class="discover">
-                    <img src="img/icon.png" alt="gambar icon">
+                    <img id="playerArtistAvatar" src="img/icon.png" alt="gambar icon">
                     <div class="discover-teks">
-                        <p class="label">DISCOVERED BY</p>
-                        <p class="nama">Subteal</p>
+                        <p class="label">ARTIST</p>
+                        <p id="playerArtistName" class="nama">Subteal</p>
                         <p class="negara" id="infoNegara">France</p>
-                        <p class="kutipan">Graphic design, turntablism &amp; records collections // www.subteal.fr</p>
+                        <p id="playerArtistDesc" class="kutipan">Graphic design, turntablism &amp; records collections // www.subteal.fr</p>
                     </div>
                 </div>
             </div>
@@ -260,27 +259,8 @@ function navActive(string $file): string {
                 <p>LANGUAGES:</p>
                 <ul class="bhs">
                     <li><a href="#">English</a></li>
-                    <!-- <li><a href="#">中文</a></li>
-                    <li><a href="#">繁體中文</a></li>
-                    <li><a href="#">日本語</a></li>
-                    <li><a href="#">한국어</a></li> -->
                     <li><a href="#">Bahasa Malaysia</a></li>
                     <li><a href="#">Bahasa Indonesia</a></li>
-                    <!-- <li><a href="#">Tiếng Việt</a></li>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">ภาษาไทย</a></li>
-                    <li><a href="#">Português</a></li>
-                    <li><a href="#">Polski</a></li>
-                    <li><a href="#">Deutsch</a></li>
-                    <li><a href="#">Français</a></li>
-                    <li><a href="#">Русский</a></li> -->
-                </ul>
-                <ul class="bhs">
-                    <!-- <li><a href="#">Italiano</a></li>
-                    <li><a href="#">Nederlands</a></li>
-                    <li><a href="#">Türkçe</a></li>
-                    <li><a href="#">عربى</a></li>
-                    <li><a href="#">हिन्दी</a></li> -->
                 </ul>
 
                 <hr>
@@ -505,9 +485,7 @@ function navActive(string $file): string {
           crChn: { nama: 'China', kode: 'CHN' },
           crPhl: { nama: 'Philippines', kode: 'PHL' },
           crIdn: { nama: 'Indonesia', kode: 'IDN' },
-          crInd: { nama: 'India', kode: 'IND' },
-          crIta: { nama: 'Italy', kode: 'ITA' },
-          crRus: { nama: 'Russia', kode: 'RUS' }
+          crInd: { nama: 'India', kode: 'IND' }
         };
 
         const modal = document.getElementById('photoboothModal');
@@ -526,6 +504,8 @@ function navActive(string $file): string {
           modalTitle.textContent = `Tema Photobooth: ${item.nama}`;
           modalText.textContent = 'Apakah Anda Ingin Mencoba Photobooth dengan Tema Negara Ini?';
           modal.classList.add('is-open');
+          window.SysPlayer?.syncCountryButtons?.(item.kode);
+          window.SysPlayer?.fetchPlaylist(item.kode, true);
         }
 
         function tutupPopup() {
@@ -611,5 +591,9 @@ function navActive(string $file): string {
           statusEl.textContent = `Simulasi berhasil: Paket ${plan.dataset.name} via ${method.value} (${formatRp(plan.value)}).`;
       });
     </script>
+
+    <!-- musik player -->
+    <script>window.APP_BASE = '';</script>
+    <script src="js/player-sync.js?v=2"></script>
 </body>
 </html>

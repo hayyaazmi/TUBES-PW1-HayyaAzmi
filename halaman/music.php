@@ -12,11 +12,10 @@ $negaraList = [
     'United States',
     'Japan',
     'South Korea',
+    'China',
     'Philippines',
     'India',
     'Indonesia',
-    'Italy',
-    'Russia',
 ];
 
 $negaraDipilih = in_array($_GET['negara'] ?? '', $negaraList, true) ? $_GET['negara'] : '';
@@ -116,6 +115,8 @@ $tracks     = $musikModel->getPublished($negaraDipilih ?: null);
         .music-filter-bar {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
             gap: 8px;
             padding: 14px 18px;
             background: #ffffff;
@@ -360,8 +361,7 @@ $tracks     = $musikModel->getPublished($negaraDipilih ?: null);
                 <ul>
                     <li><a href="../index.php"<?= navActive('index.php') ?>>home</a></li>
                     <li><a href="music.php"<?= navActive('music.php') ?>>music</a></li>
-                    <li><a href="photobooth.php"<?= navActive('photobooth.php') ?>>photobooth</a></li>
-                    <li><a href="frame.php"<?= navActive('frame.php') ?>>frame</a></li>
+                    <li><a href="layout.php"<?= navActive('layout.php') ?>>layout</a></li>
                     <li><a href="contact.php"<?= navActive('contact.php') ?>>contact</a></li>
                     <li><a href="about.php"<?= navActive('about.php') ?>>about</a></li>
                 </ul>

@@ -5,15 +5,14 @@
     $row   = $musik->getById($id);
 
     $negaraList = [
-        'United Kingdom',
-        'United States',
-        'Japan',
-        'South Korea',
-        'Philippines',
-        'India',
-        'Indonesia',
-        'Italy',
-        'Russia',
+    'United Kingdom',
+    'United States',
+    'Japan',
+    'South Korea',
+    'China',
+    'Philippines',
+    'India',
+    'Indonesia',
     ];
 
     function hapusFileLamaMusikEdit(?string $filename, string $targetDir): void {

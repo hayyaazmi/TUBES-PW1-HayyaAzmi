@@ -3,15 +3,14 @@
     $musik = new Musik();
 
     $negaraList = [
-        'United Kingdom',
-        'United States',
-        'Japan',
-        'South Korea',
-        'Philippines',
-        'India',
-        'Indonesia',
-        'Italy',
-        'Russia',
+    'United Kingdom',
+    'United States',
+    'Japan',
+    'South Korea',
+    'China',
+    'Philippines',
+    'India',
+    'Indonesia',
     ];
 
     function uploadMediaMusik(array $file, string $targetDir, array $allowedExt, int $maxBytes): ?string {

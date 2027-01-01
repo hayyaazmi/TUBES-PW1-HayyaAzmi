@@ -5,6 +5,12 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
+require_once __DIR__ . '/../model/Connection.php';
+require_once __DIR__ . '/../model/Musik.php';
+if (file_exists(__DIR__ . '/../model/Layout.php')) {
+    require_once __DIR__ . '/../model/Layout.php';
+}
+
 $modul = isset($_GET['modul']) ? preg_replace('/[^a-z0-9_-]/i', '', $_GET['modul']) : '';
 $sub   = isset($_GET['page']) ? preg_replace('/[^a-z0-9_-]/i', '', $_GET['page']) : '';
 
@@ -66,7 +72,6 @@ function aktif($nama, $modul)
 <body>
     <div class="d-flex" id="wrapper">
 
-        <!-- Sidebar -->
         <div id="sidebar-wrapper">
             <div class="sidebar-heading">My<span>Admin</span></div>
             <nav class="sidebar-menu">
@@ -75,9 +80,6 @@ function aktif($nama, $modul)
                 </a>
                 <a href="dashboard.php?modul=music&page=music-daftar" class="menu-item <?= aktif('music', $modul); ?>">
                     <i class="fas fa-music"></i> Music
-                </a>
-                <a href="dashboard.php?modul=photobooth&page=photobooth-daftar" class="menu-item <?= aktif('photobooth', $modul); ?>">
-                    <i class="fa-solid fa-camera-retro"></i> Photobooth
                 </a>
                 <a href="dashboard.php?modul=contact&page=contact-daftar" class="menu-item <?= aktif('contact', $modul); ?>">
                     <i class="fas fa-id-card-alt"></i> Contact
@@ -91,7 +93,6 @@ function aktif($nama, $modul)
             </nav>
         </div>
 
-        <!-- Page Content -->
         <div id="page-content-wrapper">
 
             <nav class="topbar">
